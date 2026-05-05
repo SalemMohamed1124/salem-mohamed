@@ -118,10 +118,10 @@ export default function Contact() {
             <motion.button
               whileTap={{ scale: 0.97 }}
               type="submit"
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-primary px-6 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-primary-foreground transition-shadow hover:shadow-glow"
+              className="group mt-8 inline-flex w-full items-center justify-center gap-2 bg-primary px-6 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-primary-foreground transition-transform hover:translate-x-1"
             >
               {sent ? "Message sent ✓" : "Send message"}
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
             </motion.button>
           </motion.form>
 

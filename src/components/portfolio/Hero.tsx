@@ -215,7 +215,7 @@ export default function Hero() {
             { k: "2+", v: "Projects" },
             { k: "1", v: "Universities" },
           ].map((s) => (
-            <div key={s.v} className="bg-black/20 p-1 flex">
+            <div key={s.v} className="bg-black/20 p-1 flex flex-row items-center gap-2">
               <div className="font-display text-3xl font-bold md:text-4xl">{s.k}</div>
               <div className="mt-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">
                 {s.v}
