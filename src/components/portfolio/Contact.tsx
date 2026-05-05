@@ -1,0 +1,169 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+
+/* Inline SVG icons since lucide-react doesn't export GitHub/LinkedIn */
+const GithubIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+  </svg>
+);
+
+const LinkedInIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+  </svg>
+);
+
+const socials = [
+  { Icon: GithubIcon, href: "https://github.com/SalemMohamed1124", label: "GitHub" },
+  {
+    Icon: LinkedInIcon,
+    href: "https://www.linkedin.com/in/salem-mohamed-130b1a345",
+    label: "LinkedIn",
+  },
+];
+
+export default function Contact() {
+  const [sent, setSent] = useState(false);
+
+  return (
+    <section
+      id="contact"
+      className="relative overflow-hidden border-t border-border py-24 md:py-32"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-40 mask-radial" />
+      <div className="pointer-events-none absolute -left-20 top-10 h-80 w-80 rounded-full bg-primary/15 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-secondary/15 blur-[120px]" />
+
+      <div className="relative mx-auto max-w-5xl px-5 md:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-14"
+        >
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+            // contact
+          </p>
+          <h2 className="font-display text-5xl font-bold leading-[0.95] md:text-8xl">
+            Open to work?
+            <br />
+            <span className="text-gradient">Let&apos;s connect.</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid gap-10 md:grid-cols-5">
+          <motion.form
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              setSent(true);
+              setTimeout(() => setSent(false), 2500);
+            }}
+            className="border border-border bg-card p-6 md:col-span-3 md:p-8"
+          >
+            <div className="grid gap-5 md:grid-cols-2">
+              <label className="block">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Name
+                </span>
+                <input
+                  required
+                  type="text"
+                  placeholder="John Doe"
+                  className="mt-2 w-full border-b border-border bg-transparent px-0 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none"
+                />
+              </label>
+              <label className="block">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Email
+                </span>
+                <input
+                  required
+                  type="email"
+                  placeholder="hi@example.com"
+                  className="mt-2 w-full border-b border-border bg-transparent px-0 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none"
+                />
+              </label>
+            </div>
+            <label className="mt-6 block">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Project brief
+              </span>
+              <textarea
+                required
+                rows={4}
+                placeholder="Tell me what you're working on..."
+                className="mt-2 w-full resize-none border-b border-border bg-transparent px-0 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none"
+              />
+            </label>
+
+            <motion.button
+              whileTap={{ scale: 0.97 }}
+              type="submit"
+              className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-primary px-6 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-primary-foreground transition-shadow hover:shadow-glow"
+            >
+              {sent ? "Message sent ✓" : "Send message"}
+              <ArrowUpRight className="h-4 w-4" />
+            </motion.button>
+          </motion.form>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="space-y-6 md:col-span-2"
+          >
+            <div className="border border-border bg-card p-6">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Based in
+              </p>
+              <p className="mt-2 font-display text-lg font-bold">Damietta, Egypt</p>
+              <p className="mt-1 font-mono text-xs text-muted-foreground">
+                Available remotely worldwide
+              </p>
+            </div>
+            <div>
+              <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Elsewhere
+              </p>
+              <ul className="flex gap-2">
+                {socials.map(({ Icon, href, label }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="inline-flex h-11 w-11 items-center justify-center border border-border bg-card transition-colors hover:border-primary hover:text-primary"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
