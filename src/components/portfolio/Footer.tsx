@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import Link from "next/link";
 
 /* Inline SVG icons */
 const GithubIcon = ({ className }: { className?: string }) => (
@@ -68,12 +69,12 @@ export default function Footer() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: 0.15 + i * 0.05 }}
                 >
-                  <a
+                  <Link
                     href={link.href}
                     className="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>
@@ -100,7 +101,7 @@ export default function Footer() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: 0.25 + i * 0.08 }}
                   >
-                    <a
+                    <Link
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -108,22 +109,26 @@ export default function Footer() {
                       className="inline-flex h-10 w-10 items-center justify-center border border-border bg-card transition-colors hover:border-primary hover:text-primary"
                     >
                       <Icon className="h-4 w-4" />
-                    </a>
+                    </Link>
                   </motion.li>
                 ))}
               </ul>
             </div>
-            <motion.a
-              href="#top"
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.3 }}
-              className="mt-6 inline-flex items-center gap-2 self-start font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary md:self-end"
+              className="mt-6 self-start md:self-end"
             >
-              Back to top
-              <ArrowUp className="h-3.5 w-3.5" />
-            </motion.a>
+              <Link
+                href="#top"
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary"
+              >
+                Back to top
+                <ArrowUp className="h-3.5 w-3.5" />
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
       </div>

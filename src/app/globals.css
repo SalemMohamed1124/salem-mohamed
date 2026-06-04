@@ -70,19 +70,37 @@
 /* Page-level gradient: vivid dark teal top-left → deep dark purple right */
 body {
   background:
-    radial-gradient(ellipse 75% 85% at -10% -5%, #0b2e2e 0%, #091f1f 30%, transparent 65%),
-    radial-gradient(ellipse 65% 70% at 105% 45%, #1e0535 0%, #130228 35%, transparent 65%),
+    radial-gradient(
+      ellipse 75% 85% at -10% -5%,
+      #0b2e2e 0%,
+      #091f1f 30%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 65% 70% at 105% 45%,
+      #1e0535 0%,
+      #130228 35%,
+      transparent 65%
+    ),
     #080810;
 }
 
 /* Custom background effects */
 .bg-grid {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px
+  );
   background-size: 30px 30px;
 }
 
 .bg-glow {
-  background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(0, 200, 200, 0.08), transparent 40%);
+  background: radial-gradient(
+    600px circle at var(--mouse-x) var(--mouse-y),
+    rgba(0, 200, 200, 0.08),
+    transparent 40%
+  );
 }
 
 .mask-radial {

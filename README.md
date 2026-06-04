@@ -19,3 +19,21 @@ To use the components in your app, import them as follows:
 ```tsx
 import { Button } from "@/components/ui/button";
 ```
+
+routes >>
+
+get >> projects
+get >> social Links
+get >> techStack
+get >> user
+
+post >>project
+post >> social link
+post > techStack
+post >> udpate credentials
+
+delete >> project
+delete >> tech stack
+delte >> socila link
+
+

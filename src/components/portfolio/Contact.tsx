@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 /* Inline SVG icons since lucide-react doesn't export GitHub/LinkedIn */
 const GithubIcon = ({ className }: { className?: string }) => (
@@ -148,7 +149,7 @@ export default function Contact() {
               <ul className="flex gap-2">
                 {socials.map(({ Icon, href, label }) => (
                   <li key={label}>
-                    <a
+                    <Link
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -156,7 +157,7 @@ export default function Contact() {
                       className="inline-flex h-11 w-11 items-center justify-center border border-border bg-card transition-colors hover:border-primary hover:text-primary"
                     >
                       <Icon className="h-4 w-4" />
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

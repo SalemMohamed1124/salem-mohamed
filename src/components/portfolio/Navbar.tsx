@@ -1,25 +1,25 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-
+import { useEffect, useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { Menu, X } from "lucide-react"
+import Link from "next/link"
 const links = [
   { label: "Work", href: "#work" },
   { label: "Tools", href: "#tools" },
   { label: "About", href: "#about" },
-];
+]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const onScroll = () => setScrolled(window.scrollY > 60)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   return (
     <motion.header
@@ -33,30 +33,33 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-        <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold">
+        <Link
+          href="#top"
+          className="font-display flex items-center gap-2 text-lg font-bold"
+        >
           <span>
             Salem<span className="text-primary">.Mohamed</span>
           </span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a
+              <Link
                 href={l.href}
-                className="group relative inline-flex items-center px-4 py-2 font-mono text-xs uppercase tracking-widest text-foreground/70 transition-colors hover:text-foreground"
+                className="group relative inline-flex items-center px-4 py-2 font-mono text-xs tracking-widest text-foreground/70 uppercase transition-colors hover:text-foreground"
               >
                 <span className="ml-1">{l.label}</span>
-              </a>
+              </Link>
             </li>
           ))}
           <li className="ml-3">
-            <a
+            <Link
               href="#contact"
-              className="inline-flex items-center gap-2 border border-primary bg-primary/10 px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+              className="inline-flex items-center gap-2 border border-primary bg-primary/10 px-4 py-2 font-mono text-xs tracking-widest text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground"
             >
               Hire me
-            </a>
+            </Link>
           </li>
         </ul>
 
@@ -85,13 +88,13 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.06 }}
                 >
-                  <a
+                  <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="block px-4 py-3 font-mono text-sm uppercase tracking-wider hover:bg-muted hover:text-primary"
+                    className="block px-4 py-3 font-mono text-sm tracking-wider uppercase hover:bg-muted hover:text-primary"
                   >
                     {String(i + 1).padStart(2, "0")} — {l.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>
@@ -99,5 +102,5 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </motion.header>
-  );
+  )
 }

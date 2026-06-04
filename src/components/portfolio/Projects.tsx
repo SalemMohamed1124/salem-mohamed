@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 /* Inline SVG GitHub icon */
 const GithubIcon = ({ className }: { className?: string }) => (
@@ -67,7 +68,7 @@ const charVariants = {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.4, ease: "easeOut" },
+    transition: { duration: 0.4, ease: "easeOut" as const },
   },
 };
 
@@ -76,7 +77,7 @@ const tagVariants = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
+    transition: { duration: 0.4, ease: "easeOut" as const },
   },
 };
 
@@ -111,7 +112,7 @@ export default function Projects() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6, delay: i * 0.12, ease: "easeOut" }}
+              transition={{ duration: 0.6, delay: i * 0.12, ease: "easeOut" as const }}
               className="group relative block bg-background p-6 transition-colors hover:bg-card md:p-8"
             >
               {/* Header */}
@@ -206,7 +207,7 @@ export default function Projects() {
                 transition={{ duration: 0.4, delay: i * 0.12 + 0.35 }}
                 className="flex items-center gap-3"
               >
-                <a
+                <Link
                   href={p.github}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -215,9 +216,9 @@ export default function Projects() {
                 >
                   <GithubIcon className="h-3.5 w-3.5" />
                   GitHub
-                </a>
+                </Link>
                 {p.live && (
-                  <a
+                  <Link
                     href={p.live}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -225,7 +226,7 @@ export default function Projects() {
                   >
                     Live
                     <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                  </Link>
                 )}
               </motion.div>
             </motion.div>
